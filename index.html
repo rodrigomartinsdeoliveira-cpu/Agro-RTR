@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroRTR</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body { font-family: Arial; margin:0; background:#f4f4f4; }
+header { background:#1b5e20; color:#fff; padding:15px; text-align:center; }
+.card { background:#fff; margin:15px; padding:15px; border-radius:8px; }
+button { width:100%; padding:12px; margin-top:10px; font-size:16px; }
+</style>
+</head>
+
+<body>
+
+<header>🌱 AgroRTR – Demo Offline</header>
+
+<div class="card">
+<select id="cliente">
+<option value="">Cliente</option>
+<option>Fazenda Modelo</option>
+</select>
+
+<select id="fase">
+<option value="">Fase</option>
+<option>Vegetativo</option>
+<option>Reprodutivo</option>
+</select>
+
+<select id="problema">
+<option value="">Problema</option>
+<option>Cigarrinha</option>
+<option>Lagarta</option>
+</select>
+
+<textarea id="obs" placeholder="Observações"></textarea>
+
+<button onclick="capturarGPS()">📍 GPS</button>
+<button onclick="salvar()">💾 Salvar Visita</button>
+</div>
+
+<div class="card">
+<h3>Histórico</h3>
+<div id="lista"></div>
+</div>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
